@@ -2,6 +2,7 @@
   "slug": "mufg-limit-order-watch",
   "title": "MUFGの指値待ち",
   "company": "MUFG",
+  "marketSymbol": "8306.T",
   "decisionType": "指値待ち",
   "publishedAt": "2026-03-24",
   "featured": false,

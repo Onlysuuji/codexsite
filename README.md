@@ -33,6 +33,7 @@
   "slug": "unique-slug",
   "title": "事例タイトル",
   "company": "企業名",
+  "marketSymbol": "7974.T",
   "decisionType": "売却 / 指値待ち / 保有継続 など",
   "publishedAt": "2026-03-27",
   "featured": true,
@@ -72,6 +73,8 @@
   }
 }
 ```
+
+`marketSymbol` は現在チャート取得用の銘柄コードです。現状は Yahoo Finance API で読める symbol を使っています。
 
 ## 開発
 
