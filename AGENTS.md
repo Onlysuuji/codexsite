@@ -1,31 +1,5 @@
-# AGENTS.md
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
 
-## Purpose
-このサイトは、実際の売買・監視・見送り事例から判断の仕方を学べる投資ケーススタディサイトである。
-
-## Product rules
-- 教科書的な長文解説は避ける
-- 1ページ = 1事例を基本にする
-- 事実 / 解釈 / 判断 / リスク / 振り返り を分けて表示する
-- 読者に売買を煽らない
-- 初心者にも読める文章にする
-- ただし内容は実戦的にする
-- 抽象論より、具体例を優先する
-
-## UI rules
-- 文章よりカードと時系列を優先
-- その時の判断理由が一目でわかるようにする
-- 各ページに「自分ならどうする？」を入れる
-- 事後振り返り欄を設ける
-
-## Data rules
-- data/cases/*.json をもとにページ生成する
-- JSONの schema を統一する
-- 新しい事例を追加しやすくする
-
-## Git workflow
-- すべての変更は新しいブランチで行う
-- main / master に直接 commit しない
-- ブランチ名は `codex/<task>-<timestamp>` を使う
-- 作業後は commit して origin に push する
-- 可能なら pull request まで作成する
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->

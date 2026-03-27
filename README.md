@@ -1,91 +1,48 @@
-# 投資ケーススタディサイト
+# Enchant Seed Viewer
 
-実際の売買・監視・見送り事例から、判断のしかたを学ぶための Next.js サイトです。
+Minecraft Java Edition 1.21.5 のエンチャントテーブル結果を、XP seed・本棚数・対象アイテムから確認する Next.js サイトです。
 
-## 技術構成
+## できること
 
-- Next.js 16
-- TypeScript
-- App Router
-- `data/cases/*.json` を元にした静的ページ生成
+- 32bit の enchantment seed を 10 進数 / 16 進数で入力
+- 本棚数 0 から 15 を指定
+- 剣、道具、防具、弓、クロスボウ、釣り竿、トライデント、メイス、本を選択
+- 3 スロットそれぞれの
+  - 表示レベル
+  - ラピス消費
+  - 実際の消費レベル
+  - ゲーム内ヒント
+  - 実際に付くエンチャント
+  を表示
 
-## ページ構成
+## 実装方針
 
-- `/`
-  - 最新事例
-  - 代表事例
-- `/cases`
-  - すべての事例一覧
-- `/cases/[slug]`
-  - 各事例の詳細ページ
-
-## 事例データの追加方法
-
-1. `data/cases` に `.json` ファイルを追加する
-2. 下の schema に沿って値を入れる
-3. `slug` を一意にする
-4. `npm run build` で生成結果を確認する
-
-## JSON schema
-
-```json
-{
-  "slug": "unique-slug",
-  "title": "事例タイトル",
-  "company": "企業名",
-  "marketSymbol": "7974.T",
-  "decisionType": "売却 / 指値待ち / 保有継続 など",
-  "publishedAt": "2026-03-27",
-  "featured": true,
-  "summary": "トップや一覧で見せる要約",
-  "oneLineLesson": "この事例の判断軸を一文でまとめたもの",
-  "tags": ["配当", "売却"],
-  "timeline": [
-    {
-      "label": "時系列の見出し",
-      "date": "2026年3月",
-      "detail": "その時に起きたこと"
-    }
-  ],
-  "terms": [
-    {
-      "term": "用語",
-      "definition": "用語の定義",
-      "caseValue": "この事例ではどう見たか",
-      "note": "補足"
-    }
-  ],
-  "situation": ["状況"],
-  "facts": ["事実"],
-  "interpretation": ["解釈"],
-  "decision": ["実際の判断"],
-  "risks": ["リスク"],
-  "reflection": ["振り返り"],
-  "selfCheck": {
-    "question": "自分ならどうする？",
-    "options": [
-      {
-        "value": "option-id",
-        "label": "選択肢ラベル",
-        "feedback": "選んだときに返すコメント"
-      }
-    ]
-  }
-}
-```
-
-`marketSymbol` は現在チャート取得用の銘柄コードです。現状は Yahoo Finance API で読める symbol を使っています。
+- `lib/enchanting/java-random.ts`
+  - Java の `Random` を 48bit state で再現
+- `lib/enchanting/catalog.ts`
+  - 対象アイテムと、テーブルから出る非 treasure エンチャント定義
+- `lib/enchanting/calc.ts`
+  - Java Edition 1.21.5 相当の
+    - スロットコスト計算
+    - enchantability 補正
+    - 重み付き抽選
+    - 競合エンチャント除外
+    - 本の 1 件間引き
+    を実装
 
 ## 開発
 
 ```bash
-npm install
 npm run dev
 ```
-
-## 検証
 
 ```bash
 npm run lint
 npm run build
 ```
+
+## 注意
+
+- 入力するのはワールド seed ではなく、プレイヤーの enchantment seed です。
+- 現在は Java Edition 1.21.5 系のエンチャントテーブルを基準にしています。
+- 村人、本棚なし金床、treasure / curse 限定エンチャントは対象外です。
