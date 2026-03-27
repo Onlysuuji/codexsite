@@ -30,6 +30,7 @@ export interface CaseStudy {
   slug: string;
   title: string;
   company: string;
+  marketSymbol: string;
   decisionType: string;
   publishedAt: string;
   featured: boolean;
@@ -174,6 +175,7 @@ function parseCaseStudy(source: string, raw: unknown): CaseStudy {
     slug: readString(raw, "slug", source),
     title: readString(raw, "title", source),
     company: readString(raw, "company", source),
+    marketSymbol: readString(raw, "marketSymbol", source),
     decisionType: readString(raw, "decisionType", source),
     publishedAt: readString(raw, "publishedAt", source),
     featured: readBoolean(raw, "featured", source),

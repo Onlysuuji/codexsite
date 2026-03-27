@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { CaseCard } from "@/components/case-card";
 import { CaseTimeline } from "@/components/case-timeline";
+import { CurrentChartCard } from "@/components/current-chart-card";
 import { DecisionLab } from "@/components/decision-lab";
 import { SectionCard } from "@/components/section-card";
 import { TermCards } from "@/components/term-cards";
@@ -110,6 +111,10 @@ export default async function CaseDetailPage({ params }: CasePageProps) {
           </div>
         </div>
       </section>
+
+      <div className="mt-10">
+        <CurrentChartCard slug={caseStudy.slug} company={caseStudy.company} />
+      </div>
 
       <div className="mt-10">
         <CaseTimeline entries={caseStudy.timeline} />
