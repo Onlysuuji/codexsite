@@ -1,65 +1,151 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { CaseCard } from "@/components/case-card";
+import {
+  getAllCaseStudies,
+  getFeaturedCaseStudies,
+  getLatestCaseStudies,
+} from "@/lib/cases";
+
+const readingSteps = [
+  {
+    title: "1. 事実を見る",
+    body: "ニュースの印象ではなく、何が起きていたかを先に押さえます。",
+  },
+  {
+    title: "2. 解釈を分ける",
+    body: "事実から何を読み取ったかを分けると、判断の癖が見えやすくなります。",
+  },
+  {
+    title: "3. 判断を比べる",
+    body: "売買の正解探しではなく、なぜその行動になったかを追います。",
+  },
+];
+
+export default async function Home() {
+  const [allCases, latestCases, featuredCases] = await Promise.all([
+    getAllCaseStudies(),
+    getLatestCaseStudies(2),
+    getFeaturedCaseStudies(3),
+  ]);
+
+  const uniqueDecisionTypes = new Set(
+    allCases.map((caseStudy) => caseStudy.decisionType),
+  );
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="mx-auto w-full max-w-6xl px-6 py-12 lg:px-10 lg:py-16">
+      <section className="rounded-[40px] border border-black/8 bg-white px-6 py-8 shadow-[0_30px_90px_-60px_rgba(15,23,42,0.45)] lg:px-8 lg:py-10">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-700">
+              Investment Case Study
+            </p>
+            <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-slate-950 lg:text-6xl">
+              実際の事例から、
+              <br />
+              投資判断のしかたを読むサイト
+            </h1>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 lg:text-lg">
+              売却、見送り、監視、保有継続。
+              このサイトは結果だけではなく、その時に何を事実として見て、どう解釈し、なぜそう動いたかを学ぶためのケーススタディ集です。
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/cases"
+                className="rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              >
+                事例一覧を見る
+              </Link>
+              <Link
+                href={latestCases[0] ? `/cases/${latestCases[0].slug}` : "/cases"}
+                className="rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+              >
+                最新事例を読む
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            <div className="rounded-[30px] bg-slate-50 p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
+                掲載事例
+              </p>
+              <p className="mt-2 text-4xl font-semibold tracking-tight text-slate-950">
+                {allCases.length}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                1ページごとに、状況から振り返りまでを分けて読めます。
+              </p>
+            </div>
+            <div className="rounded-[30px] bg-slate-50 p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
+                判断タイプ
+              </p>
+              <p className="mt-2 text-4xl font-semibold tracking-tight text-slate-950">
+                {uniqueDecisionTypes.size}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                売る、待つ、持つ。その差を、理由つきで比較できます。
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      <section className="mt-10 grid gap-4 lg:grid-cols-3">
+        {readingSteps.map((step) => (
+          <article
+            key={step.title}
+            className="rounded-[28px] border border-black/8 bg-white px-5 py-5"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <h2 className="text-lg font-semibold text-slate-950">{step.title}</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">{step.body}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="mt-14">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+              Latest Cases
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
+              最新事例
+            </h2>
+          </div>
+          <Link
+            href="/cases"
+            className="text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
           >
-            Documentation
-          </a>
+            すべて見る
+          </Link>
         </div>
-      </main>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {latestCases.map((caseStudy) => (
+            <CaseCard key={caseStudy.slug} caseStudy={caseStudy} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+              Featured
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
+              代表事例
+            </h2>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          {featuredCases.map((caseStudy) => (
+            <CaseCard key={caseStudy.slug} caseStudy={caseStudy} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
